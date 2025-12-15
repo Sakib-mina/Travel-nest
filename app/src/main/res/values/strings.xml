@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Travel Nest</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <string name="intro_text_1">Life is short and the\nworld is <font color="#FF7029">wide</font></string>
+    <string name="intro_text_2">It’s a big world out\nthere go<font color="#FF7029"> explore</font></string>
+    <string name="intro_text_3">People don’t take trips,\ntrips take<font color="#FF7029"> people</font></string>
+    <string name="do_not_accout_txt">Don’t have an account?<font color="#0D6EFD">  Sign up</font></string>
+    <string name="do_not_accout_txt2">Already have an account?<font color="#0D6EFD">  Sign In</font></string>
+
+    <string name="intro_text_description">At Friends tours and travel, we customize\nreliable and trutworthy educational tours to\ndestinations all over the world</string>
+    <string name="intro_text_description2">To get the best of your adventure you just\nneed to leave and go where you like. we are\nwaiting for you</string>
+
+    <string name="home_explore_txt">Explore the\n<b>Beautiful<font color="#FF7029"> world!</font></b></string>
+
+    <string name="des_long_txt">You will get a complete travel package on the beaches.\nPackages in the form
+        of airline tickets, recommended\nHotel rooms, Transportation, Have you ever been on\nholiday to
+        the Greek ETC\nYou will get a complete travel package on the beaches.\nPackages in the form of airline
+        tickets, recommended\nHotel rooms, Transportation, Have you ever been on\nholiday to the Greek ETC
+    </string>
+</resources>

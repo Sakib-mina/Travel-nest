@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "439128515092",
+    "project_id": "travel-nest-55eec",
+    "storage_bucket": "travel-nest-55eec.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:439128515092:android:cf81c334d64f6f367bbd01",
+        "android_client_info": {
+          "package_name": "com.sajjathossansumon.travelnest"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCrLLXjmefxfFKdR-i7OPjJq9i4e-YzmPY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

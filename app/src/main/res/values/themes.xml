@@ -1,0 +1,28 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme -->
+    <style name="Base.Theme.TravelNest" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Primary colors -->
+        <item name="colorPrimary">@color/color_ambulance_green</item>
+        <item name="colorPrimaryVariant">@color/color_header_red</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- Status bar & navigation bar -->
+        <item name="android:statusBarColor">@color/color_ambulance_green</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="android:navigationBarColor">@color/color_ambulance_green</item>
+
+
+        <!-- Background -->
+        <item name="android:windowBackground">@color/color_ambulance_green</item>
+        <item name="android:colorBackgroundFloating">@color/white</item>
+
+        <!-- Top safe space for notch / punch-hole -->
+        <item name="android:fitsSystemWindows">true</item>
+
+    </style>
+
+    <!-- App theme -->
+    <style name="Theme.TravelNest" parent="Base.Theme.TravelNest" />
+</resources>
