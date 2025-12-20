@@ -20,4 +20,7 @@
         the Greek ETC\nYou will get a complete travel package on the beaches.\nPackages in the form of airline
         tickets, recommended\nHotel rooms, Transportation, Have you ever been on\nholiday to the Greek ETC
     </string>
+
+
+    <string name="admin_message">Admin?<font color="#0D6EFD">  Login</font></string>
 </resources>

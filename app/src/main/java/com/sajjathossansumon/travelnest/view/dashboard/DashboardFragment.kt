@@ -69,7 +69,6 @@ class DashboardFragment : Fragment() {
         setupSearch()
         fetchItems("place")
 
-        binding.fab.setOnClickListener { showAddItemBottomSheet() }
 
         return binding.root
     }
@@ -190,23 +189,5 @@ class DashboardFragment : Fragment() {
             binding.tvNoItems.visibility = View.GONE
             adapter.updateList(list)
         }
-    }
-
-    private fun showAddItemBottomSheet() {
-        val dialog = BottomSheetDialog(requireContext())
-        val sheet = BottomSheetAddItemBinding.inflate(layoutInflater)
-        dialog.setContentView(sheet.root)
-
-        sheet.optionPlace.setOnClickListener { navigate("place", dialog) }
-        sheet.optionFood.setOnClickListener { navigate("food", dialog) }
-        sheet.optionFestival.setOnClickListener { navigate("festival", dialog) }
-
-        dialog.show()
-    }
-
-    private fun navigate(type: String, dialog: BottomSheetDialog) {
-        val bundle = Bundle().apply { putString("item_type", type) }
-        dialog.dismiss()
-        findNavController().navigate(R.id.action_dashboardFragment_to_addItemFragment, bundle)
     }
 }

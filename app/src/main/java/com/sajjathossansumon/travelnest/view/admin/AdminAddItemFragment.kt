@@ -1,4 +1,4 @@
-package com.sajjathossansumon.travelnest.view.dashboard
+package com.sajjathossansumon.travelnest.view.admin
 
 import android.app.Activity
 import android.content.Intent
@@ -15,16 +15,16 @@ import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.sajjathossansumon.travelnest.data.model.Item
-import com.sajjathossansumon.travelnest.databinding.FragmentAddItemBinding
+import com.sajjathossansumon.travelnest.databinding.FragmentAdminAddItemBinding
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.File
 import java.io.FileOutputStream
 
 @Suppress("DEPRECATION")
 @AndroidEntryPoint
-class AddItemFragment : Fragment() {
+class AdminAddItemFragment : Fragment() {
 
-    private lateinit var binding: FragmentAddItemBinding
+    private lateinit var binding: FragmentAdminAddItemBinding
     private var selectedImageUri: Uri? = null
     private var savedLocalPath: String? = null
 
@@ -49,7 +49,7 @@ class AddItemFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentAddItemBinding.inflate(inflater, container, false)
+        binding = FragmentAdminAddItemBinding.inflate(inflater, container, false)
 
         editItem = arguments?.getSerializable("item_edit") as? Item
         itemType = arguments?.getString("item_type") ?: editItem?.type
@@ -125,7 +125,7 @@ class AddItemFragment : Fragment() {
 
         val data = mutableMapOf<String, Any>(
             "id" to id,
-            "userId" to userId, // stored but not used for filtering
+            "userId" to userId,
             "type" to (itemType ?: "")
         )
 

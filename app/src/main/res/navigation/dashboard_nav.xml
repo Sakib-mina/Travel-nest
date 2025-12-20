@@ -11,9 +11,6 @@
         android:label="fragment_dashboard"
         tools:layout="@layout/fragment_dashboard" >
         <action
-            android:id="@+id/action_dashboardFragment_to_addItemFragment"
-            app:destination="@id/addItemFragment" />
-        <action
             android:id="@+id/action_dashboardFragment_to_itemDetailsFragment"
             app:destination="@id/itemDetailsFragment" />
         <action
@@ -28,21 +25,6 @@
         <action
             android:id="@+id/action_itemDetailsFragment_to_dashboardFragment"
             app:destination="@id/dashboardFragment" />
-        <action
-            android:id="@+id/action_itemDetailsFragment_to_addItemFragment"
-            app:destination="@id/addItemFragment" />
-    </fragment>
-    <fragment
-        android:id="@+id/addItemFragment"
-        android:name="com.sajjathossansumon.travelnest.view.dashboard.AddItemFragment"
-        android:label="fragment_add_item"
-        tools:layout="@layout/fragment_add_item" >
-        <action
-            android:id="@+id/action_addItemFragment_to_dashboardFragment"
-            app:destination="@id/dashboardFragment" />
-        <action
-            android:id="@+id/action_addItemFragment_to_itemDetailsFragment"
-            app:destination="@id/itemDetailsFragment" />
     </fragment>
     <fragment
         android:id="@+id/chartFragment"

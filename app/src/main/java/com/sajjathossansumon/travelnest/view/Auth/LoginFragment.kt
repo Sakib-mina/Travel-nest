@@ -1,5 +1,6 @@
 package com.sajjathossansumon.travelnest.view.Auth
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -14,7 +15,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.sajjathossansumon.travelnest.R
 import com.sajjathossansumon.travelnest.data.core.Resource
+import com.sajjathossansumon.travelnest.databinding.DialogAdminLoginBinding
 import com.sajjathossansumon.travelnest.databinding.FragmentLoginBinding
+import com.sajjathossansumon.travelnest.view.host.AdminActivity
 import com.sajjathossansumon.travelnest.view.host.DashActivity
 import com.sajjathossansumon.travelnest.view.viewModel.AuthViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -42,6 +45,9 @@ class LoginFragment : Fragment() {
         setupListeners()
         observeViewModel()
 
+        binding.adminMessage.setOnClickListener {
+            showAdminLoginDialog()
+        }
         return binding.root
     }
 
@@ -94,6 +100,46 @@ class LoginFragment : Fragment() {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    private fun showAdminLoginDialog() {
+
+        val dialogBinding = DialogAdminLoginBinding.inflate(layoutInflater)
+
+        val dialog = AlertDialog.Builder(requireContext())
+            .setTitle("Admin Login")
+            .setView(dialogBinding.root)
+            .setCancelable(false)
+            .setPositiveButton("Login", null)
+            .setNegativeButton("Cancel") { d, _ -> d.dismiss() }
+            .create()
+
+        dialog.show()
+
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+
+            val email = dialogBinding.adminEmailEt.text.toString().trim()
+            val pass = dialogBinding.adminPassEt.text.toString().trim()
+
+            if (email.isEmpty() || pass.isEmpty()) {
+                Toast.makeText(requireContext(), "Fill all fields", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (email == "adminsazzad@gmail.com" && pass == "helloworld") {
+
+                Toast.makeText(requireContext(), "Admin Login Success", Toast.LENGTH_SHORT).show()
+
+                val intent = Intent(requireContext(), AdminActivity::class.java)
+                startActivity(intent)
+                requireActivity().finish()
+
+                dialog.dismiss()
+
+            } else {
+                Toast.makeText(requireContext(), "Invalid Admin Credentials", Toast.LENGTH_SHORT).show()
             }
         }
     }

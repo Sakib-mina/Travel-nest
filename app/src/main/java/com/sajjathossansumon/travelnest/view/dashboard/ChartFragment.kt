@@ -20,8 +20,9 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.sajjathossansumon.travelnest.R
 import com.sajjathossansumon.travelnest.data.model.Item
 import com.sajjathossansumon.travelnest.databinding.FragmentChartBinding
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class ChartFragment : Fragment() {
 
     private lateinit var binding: FragmentChartBinding

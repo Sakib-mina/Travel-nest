@@ -7,9 +7,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
+import android.view.animation.AnimationUtils
+import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.FirebaseFirestore
 import com.sajjathossansumon.travelnest.R
 import com.sajjathossansumon.travelnest.data.model.Item
@@ -35,8 +35,29 @@ class ItemDetailsFragment : Fragment() {
 
         bindData()
 
-        binding.btnEdit.setOnClickListener { navigateToEdit() }
-        binding.btnDelete.setOnClickListener { confirmDelete() }
+        binding.btnBack.setOnClickListener {
+            findNavController().navigate(R.id.action_itemDetailsFragment_to_dashboardFragment)
+        }
+
+        var isLiked = false
+
+        binding.ivFavorite.setOnClickListener {
+            isLiked = !isLiked
+
+            if (isLiked) {
+                binding.ivFavorite.setImageResource(R.drawable.baseline_favorite_24)
+                binding.ivFavorite.setColorFilter(
+                    ContextCompat.getColor(requireContext(), android.R.color.holo_red_dark)
+                )
+            } else {
+                binding.ivFavorite.setImageResource(R.drawable.favorite_ic)
+                binding.ivFavorite.setColorFilter(
+                    ContextCompat.getColor(requireContext(), android.R.color.white)
+                )
+            }
+            val anim = AnimationUtils.loadAnimation(requireContext(), R.anim.like_scale)
+            binding.ivFavorite.startAnimation(anim)
+        }
 
         return binding.root
     }
@@ -78,33 +99,5 @@ class ItemDetailsFragment : Fragment() {
                 binding.tvVisitorsEstimate.text = "Visitors: ${item.visitorsEstimate ?: 0}"
             }
         }
-    }
-
-    private fun navigateToEdit() {
-        val bundle = Bundle().apply {
-            putSerializable("item_edit", item)
-        }
-        findNavController().navigate(R.id.action_itemDetailsFragment_to_addItemFragment, bundle)
-    }
-
-    private fun confirmDelete() {
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle("Delete Item")
-            .setMessage("Are you sure you want to delete this item?")
-            .setNegativeButton("Cancel") { dialog, _ -> dialog.dismiss() }
-            .setPositiveButton("Delete") { _, _ -> deleteItem() }
-            .show()
-    }
-
-    private fun deleteItem() {
-        db.collection("items").document(item.id).delete()
-            .addOnSuccessListener {
-                Toast.makeText(requireContext(), "Item Deleted", Toast.LENGTH_SHORT).show()
-                findNavController().popBackStack()
-            }
-            .addOnFailureListener { e ->
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-
     }
 }

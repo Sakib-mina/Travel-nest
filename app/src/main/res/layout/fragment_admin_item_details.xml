@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".view.admin.AdminItemDetailsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Image Preview Full Width -->
+        <ImageView
+            android:id="@+id/imagePreview"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_250sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:background="@android:color/darker_gray"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_launcher_foreground"
+            tools:ignore="ContentDescription,ImageContrastCheck" />
+
+        <!-- Title / Name -->
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_8sdp"
+            android:text="Item Name"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/_20ssp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+        <!-- Location / Region -->
+        <TextView
+            android:id="@+id/tvLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_6sdp"
+            android:text="Location / Region"
+            android:textColor="@android:color/darker_gray"
+            android:textSize="@dimen/_16ssp"
+            tools:ignore="HardcodedText,TextContrastCheck" />
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/tvDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:text="Description"
+            android:textColor="@android:color/black"
+            android:textSize="@dimen/_16ssp"
+            tools:ignore="HardcodedText" />
+
+        <!-- Place Details -->
+        <LinearLayout
+            android:id="@+id/layoutPlaceDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:background="@drawable/section_background"
+            android:orientation="vertical"
+            android:padding="@dimen/_8sdp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvTouristCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:text="Tourist Count"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/_16ssp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/tvSeasonalVisitors"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:text="Seasonal Visitors"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/_16ssp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/tvRatingPlace"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rating"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/_16ssp"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+
+        <!-- Food Details -->
+        <LinearLayout
+            android:id="@+id/layoutFoodDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:background="@drawable/section_background"
+            android:orientation="vertical"
+            android:padding="@dimen/_8sdp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvPrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:text="Price"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/_16ssp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/tvSpicyLevel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:text="Spicy Level"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/_16ssp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/tvRatingFood"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rating"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/_16ssp"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+
+        <!-- Festival Details -->
+        <LinearLayout
+            android:id="@+id/layoutFestivalDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:background="@drawable/section_background"
+            android:orientation="vertical"
+            android:padding="@dimen/_8sdp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvFestivalType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:text="Festival Type"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/_16ssp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:text="Date"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/_16ssp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/tvVisitorsEstimate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Visitors Estimate"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/_16ssp"
+                tools:ignore="HardcodedText" />
+        </LinearLayout>
+
+        <!-- Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnEdit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/_8sdp"
+                android:backgroundTint="#4CAF50"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingTop="@dimen/_8sdp"
+                android:paddingEnd="@dimen/_12sdp"
+                android:paddingBottom="@dimen/_8sdp"
+                android:text="Edit"
+                android:textColor="@android:color/white"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck" />
+
+            <Button
+                android:id="@+id/btnDelete"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#F44336"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingTop="@dimen/_8sdp"
+                android:paddingEnd="@dimen/_12sdp"
+                android:paddingBottom="@dimen/_8sdp"
+                android:text="Delete"
+                android:textColor="@android:color/white"
+                tools:ignore="ButtonStyle,HardcodedText,TextContrastCheck" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
